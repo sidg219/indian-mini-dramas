@@ -1,60 +1,34 @@
-# Realistic Mini Dramas: VideoExpress Workflow v1.0
+# Indian Mini Dramas
 
-Paste one prompt, name a topic and pick a style. Your AI agent then builds a **fast-paced 9:16 mini drama** for TikTok, Reels and Shorts inside [VideoExpress](https://app.videoexpress.ai/). It writes the script and storyboard, creates consistent characters, generates every shot, **cuts the dead air** on the timeline and exports a 1080×1920 MP4.
+An adapted VideoExpress workflow for short dramas up to two minutes, suitable for comedy, teaching, explainers, social situations and family storytelling. Upload reference images when you want consistent characters, or start a new cast. You can also define a recurring series so characters and their Indian-accented English voices are reused across episodes.
 
-![Realistic Mini Dramas](assets/thumbnail/thumbnail-1200x630.png)
+Every request produces one detailed Markdown packet with sequential scene-by-scene image prompts followed by the matching image-to-multishot VideoExpress prompts for manual production.
 
-**Community page:** [Realistic Mini Dramas Workflow](https://community.dualup.com/@videoexpress/workflows/realistic-mini-dramas-workflow)
+## Defaults
 
-## Quick start (2 minutes)
+- Runtime: 30 seconds to 2 minutes
+- Format: 9:16 by default; 16:9 when requested
+- Style: realistic, 2D, 3D, claymation or another requested style
+- Voices: stable Indian-accented English voices
+- Output: full script, character/series locks, image prompts, paired VideoExpress prompts, sources or teaching notes, and edit checklist
 
-1. **Sign in** to https://app.videoexpress.ai/ (or sign in when the agent asks).
-2. Open a **new chat that can control a browser**:
-   - **ChatGPT (Mac/Windows app):** first set **Settings → General → Permissions → Full access** and choose Full access in the chat's permissions menu. Without it the browser automation can't start. The prompt's first message walks you through this. See [CHATGPT_SETUP.md](CHATGPT_SETUP.md).
-   - **Claude:** Claude in Chrome, or the Claude desktop app's built-in browser
-3. **Paste the short prompt** from [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md) (everything below the line, about 2,500 characters). It tells the AI to open the full [PLAYBOOK.md](PLAYBOOK.md) from this public repo in its browser. No GitHub login is needed, and it's short enough that ChatGPT keeps it as text instead of turning it into a file.
-4. Answer the one question (or fill in the Topic/Style lines at the end of the prompt):
-   - **Topic:** e.g. "A bride finds out her groom is her sister's ex"
-   - **Style:** **Realistic**, **3D**, **2D**, or anything else (anime, claymation…)
-   - *(optional)* a reference video link, and a length (default 45 s)
-5. Wait. The agent produces, trims and exports, then sends you the download link.
+## Series continuity
 
-There's no audit, no preflight and no approval step. The agent only comes back to you if VideoExpress needs you to sign in, accept its one-time Terms or top up credits.
+Use stable character IDs and series IDs. The voice registry records each recurring character's voice name/ID, accent, pitch, pace, energy and pronunciation notes. Reuse the same voice on later episodes unless the user explicitly changes it.
 
-## How it works
+## Getting started
 
-| Stage | What the agent does in VideoExpress |
-|---|---|
-| Script and storyboard | Hook-first story, about 3 s per shot (45 s ≈ 15 shots), 8-word lines max, twist at ~70% |
-| Characters | Character Bible plus **+ Consistent Character** references |
-| Style routing | **Realistic** → *Create Video From Prompt*, Image Type **Photorealistic (Cinematic)**, Creative mode **off**. **3D / 2D / other** → Image Type 3D / 2D / Other with **Use Creative mode on** |
-| Shots | Image first, then video. 4 s clips (5 s with dialogue), motion from frame 1, no music, public gallery off |
-| Edit | Clips placed in order on track 1 with **Auto Align Clips** |
-| **Dead-air trim** | Every frozen or silent head and tail cut out (Cut + Delete at 40 px/s), gaps closed |
-| Export | High / FullHD 1080×1920 / MP4, with the link from **My Videos** |
+Open SYSTEM_PROMPT.md in a browser-capable assistant, then provide your topic or story, style, optional reference images, intended use, length and whether this belongs to an existing series.
 
 ## Files
 
-| File | Use it for |
+| File | Purpose |
 |---|---|
-| [SYSTEM_PROMPT.md](SYSTEM_PROMPT.md) | **The prompt to paste.** Short, and loads PLAYBOOK.md from GitHub. Also what goes on the community page |
-| [PLAYBOOK.md](PLAYBOOK.md) | **The full instructions** the AI reads from GitHub. Edit this to update every user at once |
-| [CHATGPT_SETUP.md](CHATGPT_SETUP.md) | **ChatGPT:** the Full access setting it needs, plus an optional Project/custom GPT setup |
-| [PROMPT_COMPACT.md](PROMPT_COMPACT.md) | Under 8,000 characters, for custom GPT instructions or Claude Project instructions |
-| [examples/](examples/) | Complete storyboards (Realistic, 3D, 2D) with every prompt written out |
-| [skills/realistic-mini-dramas/](skills/realistic-mini-dramas/) | Agent Skill version with the VideoExpress UI map and pacing/trim guide |
-| [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md) | Auto-loaded by Codex / Claude Code: "run nothing, use the browser" |
-| [docs/troubleshooting.md](docs/troubleshooting.md) | Why v0.3 failed in ChatGPT/Codex, plus symptom → fix |
-| [docs/community-entry.md](docs/community-entry.md) | Copy-ready text for the DualUp community page |
-| [GITHUB_UPLOAD.md](GITHUB_UPLOAD.md) | How to replace the old repo contents with v1.0 |
+| SYSTEM_PROMPT.md | Full production instructions |
+| SYSTEM_PROMPT_COMPACT.md | Compact assistant instructions |
+| PLAYBOOK.md | Detailed workflow foundation |
+| VOICE_REGISTRY.md | Persistent character and voice records |
+| SERIES_REGISTRY.md | Persistent series and cast records |
+| templates/episode-output.md | Required Markdown output format |
 
-## Make a custom GPT or Claude Project (optional)
-Paste [PROMPT_COMPACT.md](PROMPT_COMPACT.md) (the part below the line) into the instructions field and turn on browsing/agent capability. Then every new chat starts with the intake question.
-
-## Good to know
-- Each image and video generation uses your VideoExpress credits. A 45 s drama is about 15 images plus 15 videos, plus a few retries.
-- VideoExpress renders up to 5 videos in parallel. The agent waits and retries automatically when the cap is hit.
-- AI video can still drift (a face changes, an extra word gets spoken). The Character Bible plus Consistent Character keep that to a minimum.
-- Exports stay in **My Videos** for 40 days.
-
-See [CHANGELOG.md](CHANGELOG.md) for what changed from v0.3.
+Adapted from [Realistic Mini Dramas](https://github.com/ai-playbooks/realistic-mini-dramas).
